@@ -20,7 +20,7 @@
 
 | 子系统 | 设备 / ID | 方案 | 状态 |
 | --- | --- | --- | --- |
-| 引导 | OpenCore `1.0.8` | `config.plist` + 18 个 ACPI + 5 个 UEFI 驱动 | ✅ |
+| 引导 | OpenCore `1.0.8` | `config.plist` + 18 个 ACPI + 5 个 UEFI 驱动；ESP 已瘦身 `66M → 49M`（移出 12 个未注入的 kext，见 [`config/kexts.md`](config/kexts.md)） | ✅ |
 | CPU / 调度 | Ultra 5 225H | `CpuTopologyRebuild 2.1.0`（`ctra2=unifypset ctra2_hwp=auto`）+ `CpuTscSync 1.1.2` + `CPUFriend` | ✅ 14 核全识别，P/E/LPE 归位 |
 | 显卡 | Arc 130T `8086:7D51` | WTL Intel Gfx 栈：`XeGfx 0.0.44` + `XeGfxAccel/AGDC/Display/IntelFB 0.1/0.5` + `XeNative 0.17` | ✅ Metal 可用（实际统一显存约 9.7 GB，System Information 显示 16 GB 为纯外观注入） |
 | 内屏多档分辨率 | EDO14.55 | 尝试 3 条路线（`XeGfxDisplay` 模式表 / Display override / 上游 issue） | ❌ 未实现，见 [docs/display-scaled-desktop-attempts.md](docs/display-scaled-desktop-attempts.md) |

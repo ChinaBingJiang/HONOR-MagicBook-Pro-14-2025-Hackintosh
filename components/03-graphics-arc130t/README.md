@@ -19,6 +19,10 @@
 | 当前模式 | **仅 1 个**：`1560 × 1040` point `@120.00 Hz` |
 | HiDPI | 2×（`1560×1040` 桌面） |
 
+## ESP 里的位置
+
+`XeGfx*` 与 `XeNative` **只放在 `/Library/Extensions`**（由 `AuxKC` 加载），ESP 不保留副本；ESP 只留 `UEFIGraphicsFB`（安装/恢复阶段兜底，配合 `config-install.plist` 注入）。
+
 ## 排查要点
 
 - **不要升级到 labs 上更新的显卡包**：本机换新后卡开机循环，已回滚。当前这组版本是唯一实测能进系统且 Metal 正常的组合。
