@@ -42,7 +42,9 @@
 | 目录 / 文件 | 说明 |
 | --- | --- |
 | `components/` | 11 个硬件/系统模块的说明与关键配置（按子系统拆开） |
-| `config/config.redacted.plist` | **脱敏** OpenCore 配置（序列号 / MLB / UUID / ROM 已置零） |
+| `config/config-install.redacted.plist` | **安装用**配置（启用 `UEFIGraphicsFB` 固件帧缓冲、去掉显卡栈 boot-arg），脱敏 |
+| `config/config-gpu.redacted.plist` | **显卡装好后**的日常配置，脱敏 |
+| `config/switch-config.sh` | `install` / `gpu` / `status` 一键切换，见 [`config/README.md`](config/README.md) |
 | `apps/FMBPManager/` | 本机专用硬件管家完整源码 + 构建脚本 + 图标 |
 | `docs/` | 四条主线的排查记录：内屏多档分辨率、Wi-Fi、蓝牙固件、管家移植 |
 
@@ -67,6 +69,7 @@ voodoo-layout-id=97 itlwm_he=1 -xeintelfbhidpi -btlfxboardid -v
 3. **AppleVTD 不可开**：`DisableIoMapper=true` + `dart=0` 是当前唯一能进系统的组合。
 4. Wi-Fi 的 5/6 GHz 吞吐、睡眠唤醒后重连未做量化测试。
 5. `BlueToolFixup 2.7.3` 与 `IntelBTPatcher 2.5.4` 同时存在，当前可用；若蓝牙再出问题，先怀疑二者叠加。
+6. 安装用配置尚未做一次真机全新安装验证（只按本机驱动栈推导）。
 
 ---
 
